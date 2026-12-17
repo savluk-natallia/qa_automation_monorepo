@@ -17,7 +17,7 @@ test('тестові дані для перевірки логіну', async () 
   console.log('масив після мутації');
   console.log(testEmails);
 
-let checksPassed = 0;
+let checksPassed = 0; // Використовуємо let, а не const, оскільки значення лічильника буде змінюватися
 console.log(checksPassed);
 });
 
@@ -44,6 +44,8 @@ test('перевірка кількості знайдених рецептів'
 
 test('перебір email через continue і break', async () => {
   let checksPassed = 0;
+
+  testEmails.push('another@example.com');
 
   for (const email of testEmails) {
 
@@ -88,7 +90,7 @@ test('зменшення часу приготування через цикли
 
   console.log(`Час приготування: ${cookingTimeDoWhile} хв`);
 
-  // РПри старті з 90хв обидва цикли завершуються на 20,
+  // При старті з 90хв обидва цикли завершуються на 20,
   // але при старті з 20хв while залишить 20, бо спочатку перевіряє умову, 
   // а do...while зменшить до 10, бо спочатку виконує код, а потім перевіряє умову
 });
