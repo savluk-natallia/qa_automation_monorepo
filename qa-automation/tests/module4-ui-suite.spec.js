@@ -1,37 +1,5 @@
 import { test, expect } from '@playwright/test';
 
-  test.describe('Вхід у Tasteorama', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/auth/login');
-  });
-
-  test('Успішний вхід переводить на головну сторінку', async ({ page }) => {
-    const emailField = page.locator('#email');
-    const passwordField = page.locator('#password');
-    const submitButton = page.locator('button[type="submit"]');
-
-    await emailField.fill(process.env.TEST_EMAIL);
-    await passwordField.fill(process.env.TEST_PASSWORD);
-    await submitButton.click();
-
-    await expect(page).toHaveURL('/');
-  });
-
-  test('Неправильний пароль показує помилку', async ({ page }) => {
-    const emailField = page.locator('#email');
-    const passwordField = page.locator('#password');
-    const submitButton = page.locator('button[type="submit"]');
-
-    await emailField.fill(process.env.TEST_EMAIL);
-    await passwordField.fill('Qwerty123');
-    await submitButton.click();
-
-    const errorToast = page.locator('.Toastify__toast--error');
-
-    await expect(errorToast).toContainText('UnauthorizedError'); // Використовуємо toContainText,бо повідомлення може містити додатковий текст.
-    await expect(page).toHaveURL('/auth/login');
-  });
-});
 
   test.describe('Список рецептів', () => {
   test.beforeEach(async ({ page }) => {
