@@ -55,7 +55,11 @@ test("POST /recipes creates a recipe and it is retrievable", async ({
   request,
 }) => {
   const createResponse = await request.post("recipes", {
-    data: newRecipe,
+    multipart: {
+      ...newRecipe,
+      calories: String(newRecipe.calories),
+      ingredients: JSON.stringify(newRecipe.ingredients),
+    },
     headers: { Authorization: `Bearer ${accessToken}` },
   });
 

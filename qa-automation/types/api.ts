@@ -16,7 +16,7 @@ export interface NewRecipePayload {
 }
 
 export interface CreatedRecipeData extends NewRecipePayload {
-  id: string;
+  id: number;
 }
 
 export interface CreateRecipeResponseBody {
