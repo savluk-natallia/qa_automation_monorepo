@@ -16,7 +16,17 @@ const newRecipe: NewRecipePayload = {
   ingredients: [{ id: "640c2dd963a319ea671e383b", measure: "300 g" }],
 };
 
+const recipeMultipart = {
+  ...newRecipe,
+  calories: String(newRecipe.calories),
+  ingredients: JSON.stringify(newRecipe.ingredients),
+};
+
 test.use({ baseURL: "http://localhost:4040/api/" });
+test.skip(
+  ({ browserName }) => browserName !== "chromium",
+  "API-тести запускаються один раз",
+);
 
 let accessToken: string;
 
@@ -55,11 +65,7 @@ test("POST /recipes creates a recipe and it is retrievable", async ({
   request,
 }) => {
   const createResponse = await request.post("recipes", {
-    multipart: {
-      ...newRecipe,
-      calories: String(newRecipe.calories),
-      ingredients: JSON.stringify(newRecipe.ingredients),
-    },
+    multipart: recipeMultipart,
     headers: { Authorization: `Bearer ${accessToken}` },
   });
 
@@ -79,6 +85,8 @@ test("POST /recipes creates a recipe and it is retrievable", async ({
 });
 
 test("POST /recipes without token fails", async ({ request }) => {
-  const response = await request.post("recipes", { data: newRecipe });
+  const response = await request.post("recipes", {
+    multipart: recipeMultipart,
+  });
   expect(response.status()).toBe(401);
 });
